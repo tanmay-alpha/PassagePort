@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { Blob as NodeBlob, File as NodeFile } from 'node:buffer'
 
 import { cleanup, configure } from '@testing-library/react'
-import { afterAll, afterEach, beforeAll } from 'vitest'
+import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 
 import { reportReachability } from '@/lib/connectivity'
 
@@ -37,7 +37,11 @@ const FetchFormData = new Proxy(nativeForm.constructor as typeof FormData, {
       : Reflect.construct(target, args)
   },
 })
-Object.assign(globalThis, { Blob: NodeBlob, File: NodeFile, FormData: FetchFormData })
+// stubGlobal, not assignment: Vitest forwards assigned globals to the jsdom window, and its
+// Request then mistakes these Node bodies for jsdom ones.
+vi.stubGlobal('Blob', NodeBlob)
+vi.stubGlobal('File', NodeFile)
+vi.stubGlobal('FormData', FetchFormData)
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
 

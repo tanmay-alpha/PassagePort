@@ -65,17 +65,18 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Stable vendor chunks: app releases do not invalidate the cached framework code.
-        manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined
-          if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react'
-          if (/[\\/]node_modules[\\/](react-router|@tanstack)[\\/]/.test(id)) return 'data'
-          if (/[\\/]node_modules[\\/](@radix-ui|@floating-ui|aria-hidden|react-remove-scroll|react-remove-scroll-bar|react-style-singleton|use-callback-ref|use-sidecar|get-nonce|tslib)[\\/]/.test(id)) {
-            return 'ui'
-          }
-          return undefined
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'data', test: /[\\/]node_modules[\\/](react-router|@tanstack)[\\/]/ },
+            {
+              name: 'ui',
+              test: /[\\/]node_modules[\\/](@radix-ui|@floating-ui|aria-hidden|react-remove-scroll|react-remove-scroll-bar|react-style-singleton|use-callback-ref|use-sidecar|get-nonce|tslib)[\\/]/,
+            },
+          ],
         },
       },
     },

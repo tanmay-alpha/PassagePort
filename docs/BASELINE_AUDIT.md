@@ -30,7 +30,8 @@ Audit date: 2026-11-13. Environment: Windows 11, i7-14650HX (24 threads), 16 GB 
 | `POST /encode_doc` with the path of a file outside the project | accepted; the file's text is returned by the next query (finding S1) |
 | CORS preflight from `https://evil.example` | `access-control-allow-origin: https://evil.example`, `allow-credentials: true` (finding S4) |
 
-Screenshots of the upstream UI are in [`screenshots/before/`](screenshots/before/).
+The upstream search screen, with its raw relevance scores and a result indexed from a server-side
+path, is captured in [`upstream-search.png`](screenshots/before/upstream-search.png).
 
 Frontend: `npm ci && npm run build` succeeds (JS 795 kB / 226 kB gzip, CSS 812 kB / 207 kB gzip, single
 chunk, Vite size warning). `npm run lint` passes. `npm audit`: 16 advisories (12 high) in the
