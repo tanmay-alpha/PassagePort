@@ -59,7 +59,7 @@ def test_duplicate_name_is_a_conflict(client):
     again = client.post("/api/collections", json={"name": "Research"})
     assert again.status_code == 409
     assert again.json() == {
-        "error": {"code": "conflict", "message": "A collection with this name already exists."}
+        "error": {"code": "conflict", "message": "A workspace with this name already exists."}
     }
     assert len(client.get("/api/collections").json()) == 1
 
@@ -160,7 +160,7 @@ def test_collection_quota(make_settings, make_app):
         blocked = client.post("/api/collections", json={"name": "Three"})
         assert blocked.status_code == 409
         assert blocked.json()["error"]["code"] == "quota_exceeded"
-        assert "limit of 2 collections" in blocked.json()["error"]["message"]
+        assert "limit of 2 workspaces" in blocked.json()["error"]["message"]
         assert len(client.get("/api/collections").json()) == 2
         # Renaming is not creating, and deleting frees a slot.
         assert client.patch(f"/api/collections/{first}", json={"name": "Uno"}).status_code == 200

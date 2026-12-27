@@ -52,13 +52,13 @@ from passageport.search.fusion import weighted_rrf
 from passageport.search.index import CollectionIndex
 from passageport.search.tokenize import matched_surfaces, query_terms
 
-NOTICE_NO_DOCUMENTS = "This collection has no documents yet. Upload a document to search it."
-NOTICE_INDEXING = "The documents in this collection are still being indexed. Try again in a moment."
+NOTICE_NO_DOCUMENTS = "This workspace has no documents yet. Upload a document to search it."
+NOTICE_INDEXING = "The documents in this workspace are still being indexed. Try again in a moment."
 NOTICE_NOTHING_INDEXED = (
-    "No document in this collection has been indexed successfully, so there is nothing to search."
+    "No document in this workspace has been indexed successfully, so there is nothing to search."
 )
 NOTICE_ALL_STALE = (
-    "The documents in this collection were indexed with a different embedding model. "
+    "The documents in this workspace were indexed with a different embedding model. "
     "Re-index them to make them searchable."
 )
 NOTICE_SELECTION_EMPTY = (
@@ -111,7 +111,7 @@ class RetrievalParams:
         )
         params = replace(params, **{k: v for k, v in overrides.items() if v is not None})
         if params.mode == "hybrid" and params.lexical_weight == 0 and params.vector_weight == 0:
-            raise ApiError(422, "invalid_request", "lexical_weight and vector_weight cannot both be zero.")
+            raise ApiError(422, "invalid_request", "The keyword and semantic weights cannot both be zero.")
         # A single retriever must be able to fill the page on its own.
         return replace(params, candidates=max(params.candidates, params.top_k))
 

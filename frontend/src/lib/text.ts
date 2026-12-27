@@ -61,14 +61,18 @@ export function highlightTerms(text: string, terms: readonly string[]): TextPart
   return parts
 }
 
-/** A line break inside a sentence: after a word or comma, before a lowercase word. */
-const SOFT_BREAK = /(?<=[^\s.!?:;])\n(?=\p{Ll})/gu
+/**
+ * A line break inside a sentence: after a word or comma before a lowercase word, or after a word
+ * that cannot end a sentence or heading ("the", "over") whatever follows it.
+ */
+const SOFT_BREAK =
+  /(?<=[^\s.!?:;])\n(?=\p{Ll})|(?<=[\p{L}\p{N},)] (?:an?|and|are|as|at|by|for|from|in|into|is|of|or|over|the|to|under|with))\n(?=[\p{L}\p{N}])/gu
 
 /**
  * Joins the hard line breaks PDF extraction leaves inside sentences, so snippets reflow to
  * the width they are shown at instead of breaking where the original page's lines ended.
- * Breaks before a capitalised line (headings, new sentences, list items) are kept. Each break
- * becomes one space, so character offsets into the text stay valid.
+ * Other breaks before a capitalised line (headings, new sentences, list items) are kept. Each
+ * break becomes one space, so character offsets into the text stay valid.
  */
 export function reflowSoftBreaks(text: string): string {
   return text.replace(SOFT_BREAK, ' ')

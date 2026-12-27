@@ -47,7 +47,7 @@ describe('uploading', () => {
 
     const rows = await screen.findAllByTestId('upload-row')
     expect(rows).toHaveLength(3)
-    expect(await within(rows[0]).findByText('Uploaded. Indexing has started.')).toBeInTheDocument()
+    expect(await within(rows[0]).findByText('Uploaded. Its indexing status is shown under Documents.')).toBeInTheDocument()
     expect(await within(rows[1]).findByText('Already in this workspace as “Original handbook”. Nothing was stored twice.')).toBeInTheDocument()
     expect(await within(rows[2]).findByText('This file is not a valid PDF.')).toBeInTheDocument()
     expect(received.sort()).toEqual(['broken.pdf', 'copy.pdf', 'handbook.pdf'])

@@ -88,7 +88,7 @@ export function CitationChip({ refNumber, evidence, onActivate, active = false, 
           aria-describedby={open ? excerptId : undefined}
           data-ref={refNumber}
           className={cx(
-            'mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded px-1 align-[0.1em] font-sans text-[11px] font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-100',
+            'mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded px-1 align-[0.1em] font-sans text-xs font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-100',
             active ? 'bg-accent text-on-accent' : 'bg-accent-soft text-accent hover:bg-accent hover:text-on-accent',
             linked && !active && 'shadow-[0_0_0_2px_var(--pp-accent)]',
           )}
@@ -117,7 +117,7 @@ export function CitationChip({ refNumber, evidence, onActivate, active = false, 
           data-testid="citation-popover"
         >
           <p className="flex min-w-0 items-center gap-1.5 text-xs">
-            <span className="inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded bg-accent text-[11px] font-semibold text-on-accent tabular-nums">
+            <span className="inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded bg-accent text-xs font-semibold text-on-accent tabular-nums">
               {refNumber}
             </span>
             <FileText size={13} className="shrink-0 text-ink-3" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function SourceCards({ evidence, cited, selectedId, linkedRef, onLinkChan
       <h2 id="sources-heading" className="mb-2 text-xs font-medium tracking-[0.06em] text-ink-3 uppercase">
         Sources
       </h2>
-      <ol className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
+      <ol className="-mx-1 flex snap-x scroll-px-1 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
         {sources.map((source) => {
           const selected = source.chunk_id === selectedId
           const linked = linkedRef === source.ref
@@ -208,7 +208,7 @@ export function SourceCards({ evidence, cited, selectedId, linkedRef, onLinkChan
                 )}
               >
                 <span className="flex min-w-0 items-center gap-1.5 text-xs">
-                  <span className="inline-flex h-[1.15rem] min-w-[1.15rem] shrink-0 items-center justify-center rounded bg-accent-soft px-1 text-[11px] font-semibold text-accent tabular-nums">
+                  <span className="inline-flex h-[1.15rem] min-w-[1.15rem] shrink-0 items-center justify-center rounded bg-accent-soft px-1 text-xs font-semibold text-accent tabular-nums">
                     {source.ref}
                   </span>
                   <span className="truncate font-medium text-ink">{source.document_title}</span>
@@ -216,7 +216,7 @@ export function SourceCards({ evidence, cited, selectedId, linkedRef, onLinkChan
                 <span id={descriptionId} className="pp-passage mt-1.5 line-clamp-2 text-[0.82rem] leading-snug text-ink-2">
                   {excerpt(source.text, 140)}
                 </span>
-                <span className="mt-auto pt-1.5 text-[11px] text-ink-3">{source.page_label}</span>
+                <span className="mt-auto pt-1.5 text-xs text-ink-3">{source.page_label}</span>
               </button>
             </li>
           )

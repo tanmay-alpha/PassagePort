@@ -34,7 +34,7 @@ export function HitStrip({ documentId, pageCount, related, currentId, onSelect }
 
   return (
     <div className="mt-2" data-testid="hit-strip">
-      <p className="mb-1 flex items-baseline justify-between gap-2 text-[11px] text-ink-3">
+      <p className="mb-1 flex items-baseline justify-between gap-2 text-xs text-ink-3">
         <span>{`${plural(hits.length, 'result')} in this document`}</span>
         <span className="tabular-nums">{`${pageCount} ${locatorNoun(hits[0].passage.locator_kind, pageCount)}`}</span>
       </p>
@@ -56,7 +56,7 @@ export function HitStrip({ documentId, pageCount, related, currentId, onSelect }
                   title={`Result ${number} · ${noun} ${passage.page_number}`}
                   onClick={() => onSelect(passage)}
                   className={cx(
-                    'flex h-6 min-w-6 items-center justify-center rounded px-0.5 text-[11px] font-semibold tabular-nums transition-transform duration-100 hover:scale-110',
+                    'flex h-6 min-w-6 items-center justify-center rounded px-0.5 text-xs font-semibold tabular-nums transition-transform duration-100 hover:scale-110',
                     current ? 'bg-accent text-on-accent' : 'bg-mark text-ink shadow-[inset_0_-2px_0_var(--pp-mark-strong)]',
                   )}
                 >

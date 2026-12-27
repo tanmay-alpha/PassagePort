@@ -83,7 +83,7 @@ export function Sidebar({ workspace, session, onNavigate, onOpenPalette, onCreat
             {active ? active.name.trim().charAt(0) || '·' : '·'}
           </span>
           <span className="min-w-0 flex-1 truncate font-medium text-ink">
-            {active ? active.name : workspace.isPending ? 'Loading…' : 'No workspace yet'}
+            {active ? active.name : workspace.isPending ? 'Loading…' : collections?.length ? 'Choose a workspace' : 'No workspace yet'}
           </span>
           <ChevronsUpDown size={14} className="shrink-0 text-ink-3" aria-hidden="true" />
         </MenuTrigger>
@@ -133,7 +133,7 @@ export function Sidebar({ workspace, session, onNavigate, onOpenPalette, onCreat
       </button>
 
       <nav aria-label="Workspace" className="flex flex-col gap-0.5">
-        <p className="px-2.5 pt-1 pb-1 text-[11px] font-medium tracking-[0.06em] text-ink-3 uppercase" aria-hidden="true">
+        <p className="px-2.5 pt-1 pb-1 text-xs font-medium tracking-[0.06em] text-ink-3 uppercase" aria-hidden="true">
           Workspace
         </p>
         {NAV.map(({ section, label, icon: Icon }) =>
@@ -152,7 +152,7 @@ export function Sidebar({ workspace, session, onNavigate, onOpenPalette, onCreat
             <span
               key={section}
               aria-disabled="true"
-              title="Create a workspace first"
+              title={collections?.length ? 'Choose a workspace first' : 'Create a workspace first'}
               className={cx(ITEM, 'cursor-not-allowed text-ink-3 opacity-60')}
             >
               <Icon size={16} aria-hidden="true" />
@@ -212,7 +212,7 @@ function UserMenu({ session, onNavigate }: { session: SessionOut; onNavigate: ()
             onNavigate()
           }}
         >
-          Account and API tokens
+          {user.is_guest ? 'Session and settings' : 'Account and API tokens'}
         </MenuItem>
         <MenuSeparator />
         <MenuItem

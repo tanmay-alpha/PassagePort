@@ -37,7 +37,7 @@ export function SampleSuggestions({ collectionId, documents }: { collectionId: s
           {waiting ? (
             <Spinner size={11} label="Some suggestions unlock when indexing finishes" />
           ) : (
-            'Every result links to the exact page it came from.'
+            'Every result links to the passage it came from.'
           )}
         </p>
       </div>

@@ -25,7 +25,8 @@ export interface PageHeaderProps {
 export function PageHeader({ title, eyebrow, description, actions }: PageHeaderProps) {
   return (
     <header className="mb-7 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-      <div className="min-w-0">
+      {/* The basis decides when the actions wrap: only when the title would get less than 20rem. */}
+      <div className="min-w-0 flex-1 basis-80">
         {eyebrow ? <p className="mb-1.5 truncate text-[12.5px] font-medium tracking-[0.01em] text-ink-3">{eyebrow}</p> : null}
         <h1 className="font-serif text-[1.7rem] leading-tight font-semibold tracking-[-0.015em] text-ink">{title}</h1>
         {description ? <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-2">{description}</p> : null}
