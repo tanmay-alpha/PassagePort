@@ -147,7 +147,7 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     embedder, reranker, embedding_info, reranker_info = _load_models(args, any(c.rerank for c in configs))
     if reranker is None:
         configs = [c for c in configs if not c.rerank]
-    payload = _header() | {
+    payload: dict[str, Any] = _header() | {
         "label": args.label,
         "embedding": embedding_info,
         "reranker": reranker_info,
@@ -219,7 +219,11 @@ def cmd_sweep(args: argparse.Namespace) -> int:
     embedder, bare_reranker, embedding_info, reranker_info = _load_models(args, need_reranker=True)
     reranker = harness.CachingReranker(bare_reranker) if bare_reranker is not None else None
     rows: list[dict[str, Any]] = []
-    payload = _header() | {"embedding": embedding_info, "reranker": reranker_info, "rows": rows}
+    payload: dict[str, Any] = _header() | {
+        "embedding": embedding_info,
+        "reranker": reranker_info,
+        "rows": rows,
+    }
 
     for name in args.datasets:
         corpus = _corpus(args, name)
@@ -402,7 +406,7 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
         tables["rerank: score >= t OR full keyword coverage"] = table(
             "hybrid+rerank", rerank_grid, "best_rerank", True
         )
-    payload = _header() | {
+    payload: dict[str, Any] = _header() | {
         "embedding": embedding_info,
         "reranker": reranker_info,
         "top_k": mini_index.settings.search_top_k,
