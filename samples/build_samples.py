@@ -70,7 +70,8 @@ def api_spec(version: str, rate: int, burst: int, page_size: int, token_hours: i
                 f"This document describes version {version} of the Harbor Notes REST API. All endpoints are "
                 "served over HTTPS under the base path /api and return JSON.",
                 "Authentication uses bearer tokens sent in the Authorization header. Access tokens expire "
-                f"after {token_hours} hours and can be renewed with a refresh token.",
+                f"after {token_hours} {'hour' if token_hours == 1 else 'hours'} and can be renewed with "
+                "a refresh token.",
                 f"Rate limiting: each API key may send up to {rate} requests per minute, with a burst "
                 f"allowance of {burst} requests. Requests over the limit receive HTTP 429 with a "
                 "Retry-After header.",

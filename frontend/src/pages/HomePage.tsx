@@ -98,7 +98,7 @@ function Onboarding() {
           Welcome to PassagePort
         </h1>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-2">
-          Search your own documents and get answers that point to the exact page they came from.
+          Search your own documents and get answers that point to the exact passage they came from.
         </p>
       </div>
 
@@ -183,7 +183,7 @@ function SampleCard() {
           <li key={file.name} className="flex items-center gap-2.5 px-3 py-2 text-[13px]">
             <FileText size={14} className="shrink-0 text-ink-3" aria-hidden="true" />
             <span className="min-w-0 flex-1 truncate text-ink">{file.description}</span>
-            <span className="shrink-0 font-mono text-[11px] text-ink-3">{file.name.split('.').pop()?.toUpperCase()}</span>
+            <span className="shrink-0 font-mono text-xs text-ink-3">{file.name.split('.').pop()?.toUpperCase()}</span>
           </li>
         ))}
       </ul>

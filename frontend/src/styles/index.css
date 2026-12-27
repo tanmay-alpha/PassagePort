@@ -2,6 +2,44 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* System fonts scaled to the metrics of the web fonts, so text does not reflow when those load. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 106.9%;
+  ascent-override: 90.6%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101.3%;
+  ascent-override: 95.6%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 200 500;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  size-adjust: 117.8%;
+  ascent-override: 87.9%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  font-weight: 600 900;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT");
+  size-adjust: 112.8%;
+  ascent-override: 91.8%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
 /* Design tokens. Components only use the semantic names below, so the two themes stay in
    lockstep and nothing outside this file hard-codes a colour. */
 :root {
@@ -85,8 +123,8 @@
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4 Fallback", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 
   --color-bg: var(--pp-bg);
@@ -166,7 +204,6 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss03";
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

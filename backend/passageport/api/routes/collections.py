@@ -41,7 +41,7 @@ def _collection_out(row: Row) -> CollectionOut:
 def _clean_name(name: str) -> str:
     cleaned = clean_text(name, 120)
     if not cleaned:
-        raise ApiError(422, "invalid_request", "name: must contain visible characters")
+        raise ApiError(422, "invalid_request", "The workspace name must contain visible characters.")
     return cleaned
 
 

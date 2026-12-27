@@ -88,8 +88,8 @@ function BumpChart({ chart, activeId, onActive }: { chart: RankChartData; active
         viewBox={`0 0 ${WIDTH} ${height}`}
         role="img"
         aria-labelledby={titleId}
-        // The SVG scales with its box; bound it so labels stay between ~10px and ~14px.
-        className="mx-auto block h-auto w-full max-w-[880px] min-w-[640px] font-sans"
+        // The SVG scales with its box; never below 1:1, so the 12px labels stay readable.
+        className="mx-auto block h-auto w-full max-w-[880px] min-w-[720px] font-sans"
         onMouseLeave={() => onActive(null)}
       >
         <title id={titleId}>
@@ -98,7 +98,7 @@ function BumpChart({ chart, activeId, onActive }: { chart: RankChartData; active
         {Array.from({ length: maxRank }, (_, index) => (
           <g key={index}>
             <line x1={LEFT - 6} x2={x(last)} y1={y(index + 1)} y2={y(index + 1)} stroke="var(--pp-line)" strokeWidth={1} strokeDasharray="2 4" />
-            <text x={LEFT - 12} y={y(index + 1)} dy="0.35em" textAnchor="end" fontSize={11} fill="var(--pp-ink-3)" className="tabular-nums">
+            <text x={LEFT - 12} y={y(index + 1)} dy="0.35em" textAnchor="end" fontSize={12} fill="var(--pp-ink-3)" className="tabular-nums">
               {index + 1}
             </text>
           </g>
@@ -106,10 +106,10 @@ function BumpChart({ chart, activeId, onActive }: { chart: RankChartData; active
         {stages.map((stage, index) => (
           <g key={stage.key}>
             <line x1={x(index)} x2={x(index)} y1={TOP - 6} y2={height - 6} stroke="var(--pp-line-strong)" strokeWidth={1} />
-            <text x={x(index)} y={14} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--pp-ink)">
+            <text x={x(index)} y={12} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--pp-ink)">
               {stage.label}
             </text>
-            <text x={x(index)} y={27} textAnchor="middle" fontSize={10} fill="var(--pp-ink-3)">
+            <text x={x(index)} y={26} textAnchor="middle" fontSize={12} fill="var(--pp-ink-3)">
               {`${stage.size} results`}
             </text>
           </g>
@@ -168,7 +168,7 @@ function BumpChart({ chart, activeId, onActive }: { chart: RankChartData; active
                   x={x(last) + 12}
                   y={y(finalRank)}
                   dy="0.35em"
-                  fontSize={11.5}
+                  fontSize={12}
                   fontWeight={active ? 600 : 400}
                   fill={active ? 'var(--pp-ink)' : 'var(--pp-ink-2)'}
                 >

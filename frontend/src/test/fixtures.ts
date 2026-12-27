@@ -145,7 +145,7 @@ export const effectiveSettings: EffectiveSettings = {
   bm25_k1: 1.2,
   bm25_b: 0.75,
   embedding_version: 'fastembed:BAAI/bge-small-en-v1.5:384',
-  reranker: 'Xenova/ms-marco-MiniLM-L-6-v2',
+  reranker: 'fastembed:Xenova/ms-marco-MiniLM-L-6-v2',
   index_version: 7,
 }
 
@@ -265,7 +265,7 @@ export function makeEvalReport(): EvalReport {
         chunks: 340,
         queries: 50,
         embedding_version: 'fastembed:BAAI/bge-small-en-v1.5:384',
-        reranker: 'Xenova/ms-marco-MiniLM-L-6-v2',
+        reranker: 'fastembed:Xenova/ms-marco-MiniLM-L-6-v2',
         indexing_chunks_per_second: 85.5,
         runs: [
           { name: 'keyword', recall_at_k: { '1': 0.52, '5': 0.8 }, precision_at_k: { '1': 0.52, '5': 0.16 }, mrr: 0.641, ndcg_at_10: null, latency_ms_p50: 1.2, latency_ms_p95: 2.5 },

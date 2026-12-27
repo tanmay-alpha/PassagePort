@@ -296,7 +296,8 @@ function Results({ data, listRef, stale, selectedId, previewOpen, grouping, patc
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-[13px] text-ink-3" role="status">
           {plural(results.length, 'passage')} for “{data.query}” · {MODE_NAMES[settings.mode]}
-          {settings.reranked ? `, reranked${settings.reranker ? ` with ${settings.reranker}` : ''}` : ''}
+          {/* The server names the reranker "backend:model"; only the model means something here. */}
+          {settings.reranked ? `, reranked${settings.reranker ? ` with ${settings.reranker.replace(/^[^:/]+:/, '')}` : ''}` : ''}
           {total !== undefined ? ` · ${formatMs(total)}` : ''}
         </p>
         {groups.length > 1 ? (

@@ -61,7 +61,7 @@ function SignIn({ session }: { session: SessionOut }) {
     <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <Logo size={28} className="mb-6" />
-        <h1 className="text-xl font-semibold tracking-[-0.01em] text-ink">Sign in to PassagePort</h1>
+        <h1 className="font-serif text-[1.7rem] leading-tight font-semibold tracking-[-0.015em] text-ink">Sign in to PassagePort</h1>
         <p className="mt-1 text-sm text-ink-2">Your workspaces and documents are private to your account.</p>
 
         <Card className="mt-6 p-5">
@@ -125,7 +125,7 @@ function validate(action: 'login' | 'signup', username: string, password: string
   } else if (password.length > PASSWORD_MAX) {
     errors.password = `Use at most ${PASSWORD_MAX} characters.`
   }
-  if (requiresCode && code.trim().length === 0) errors.code = 'Enter the signup code you were given.'
+  if (requiresCode && code.trim().length === 0) errors.code = 'Enter the sign-up code you were given.'
   return errors
 }
 
@@ -179,7 +179,7 @@ function CredentialsForm({ action, requiresCode }: { action: 'login' | 'signup';
         )}
       </Field>
       {requiresCode ? (
-        <Field label="Signup code" error={errors.code} hint="This server only accepts new accounts with a code from its administrator.">
+        <Field label="Sign-up code" error={errors.code} hint="This server only accepts new accounts with a code from its administrator.">
           {(control) => (
             <Input
               {...control}

@@ -43,7 +43,7 @@ describe('compare', () => {
     expect(within(alignment).getByRole('button', { name: /terminate with 30 days notice/ })).toBeInTheDocument()
     expect(within(alignment).getByRole('button', { name: /terminate with 60 days notice/ })).toBeInTheDocument()
     expect(within(alignment).getByText('No relevant passage found in this document.')).toBeInTheDocument()
-    expect(within(alignment).getByText('Similarity 0.93')).toBeInTheDocument()
+    expect(within(alignment).getByText('Similarity 0.930')).toBeInTheDocument()
 
     expect(within(alignment).getByRole('heading', { name: 'Computed from text' })).toBeInTheDocument()
     expect(within(alignment).getByText('Termination requires written notice.')).toBeInTheDocument()

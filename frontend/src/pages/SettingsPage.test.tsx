@@ -74,6 +74,17 @@ describe('settings', () => {
     expect(mutations).toEqual([{ body: { name: 'Laptop' }, csrf: '1' }, { method: 'DELETE', csrf: '1' }])
   })
 
+  it('offers no API tokens to guests, who cannot create them', async () => {
+    server.use(
+      http.get('/api/session', () =>
+        HttpResponse.json(makeSession({ auth_mode: 'accounts', user: { id: 'guest1', username: 'guest-1', is_guest: true } })),
+      ),
+    )
+    renderApp('/settings')
+    expect(await screen.findByText(/API tokens are not available to guests/)).toBeInTheDocument()
+    expect(screen.queryByLabelText('New token name')).not.toBeInTheDocument()
+  })
+
   it('shows token creation API errors without revealing a secret', async () => {
     server.use(
       http.get('/api/session', () => HttpResponse.json(makeSession({ auth_mode: 'accounts' }))),

@@ -238,7 +238,9 @@ function Account({ session }: { session: SessionOut }) {
         <div>
           <p className="text-sm font-medium text-ink">{user.is_guest ? 'Guest session' : user.username}</p>
           <p className="text-[13px] text-ink-2">
-            {user.is_guest ? 'Temporary. Documents are removed when the session expires.' : 'Signed in on this browser.'}
+            {user.is_guest
+              ? 'Temporary. Documents are removed when the session expires. API tokens are not available to guests.'
+              : 'Signed in on this browser.'}
           </p>
         </div>
         <Button loading={signOut.isPending} onClick={() => signOut.mutate()}>
@@ -250,7 +252,7 @@ function Account({ session }: { session: SessionOut }) {
           {errorMessage(signOut.error)}
         </Notice>
       ) : null}
-      <ApiTokens />
+      {user.is_guest ? null : <ApiTokens />}
     </Section>
   )
 }

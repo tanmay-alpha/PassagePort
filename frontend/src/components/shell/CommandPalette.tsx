@@ -246,7 +246,7 @@ function PaletteBody({ onOpenChange, workspace, onCreateWorkspace, onUpload, onL
           aria-autocomplete="list"
           aria-activedescendant={commands.length > 0 ? optionId(current) : undefined}
           aria-label="Search commands, documents and workspaces"
-          placeholder={active ? `Search ${active.name}, jump to a document or run a command…` : 'Jump to a workspace or run a command…'}
+          placeholder={active ? 'Search, open or run a command…' : 'Jump to a workspace or run a command…'}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value)
@@ -269,7 +269,7 @@ function PaletteBody({ onOpenChange, workspace, onCreateWorkspace, onUpload, onL
             const headingId = `${listId}-${group.name.replace(/\W+/g, '-')}`
             return (
               <div key={group.name} role="group" aria-labelledby={headingId} className="mb-1 last:mb-0">
-                <div id={headingId} className="truncate px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-[0.06em] text-ink-3 uppercase">
+                <div id={headingId} className="truncate px-2.5 pt-2 pb-1 text-xs font-medium tracking-[0.06em] text-ink-3 uppercase">
                   {group.name}
                 </div>
                 {group.items.map(({ command, index }) => {

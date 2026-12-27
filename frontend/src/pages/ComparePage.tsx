@@ -48,7 +48,8 @@ function CompareScreen({ collection }: { collection: CollectionOut }) {
 
   const indexed = useMemo(() => (documents.data ?? []).filter((document) => document.status === 'indexed'), [documents.data])
   const chosenIds = useMemo(() => parseIdList(docsParam).slice(0, MAX_DOCUMENTS), [docsParam])
-  const chosen = indexed.filter((document) => chosenIds.includes(document.id))
+  // In the order they are compared, which is also the order of the result columns.
+  const chosen = chosenIds.flatMap((id) => indexed.find((document) => document.id === id) ?? [])
   const enoughDocuments = chosenIds.length >= MIN_DOCUMENTS
 
   const input = useMemo<CompareIn | null>(() => {
@@ -133,7 +134,7 @@ function CompareScreen({ collection }: { collection: CollectionOut }) {
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               aria-label="What to compare"
-              placeholder="What should be compared? For example: the notice period for termination"
+              placeholder="For example: notice period"
               maxLength={system.data?.limits.max_query_chars}
               className="min-w-0 flex-1"
             />
@@ -343,7 +344,7 @@ function AlignmentRow({ index, alignment, documents, byRef, style, card }: Align
         <h3 id={headingId} className="text-[13px] font-semibold text-ink">
           Alignment {index + 1}
         </h3>
-        <Badge>{`Similarity ${formatScore(alignment.similarity, 2)}`}</Badge>
+        <Badge>{`Similarity ${formatScore(alignment.similarity)}`}</Badge>
         {alignment.identical ? <Badge tone="success">Identical text</Badge> : null}
       </header>
 
@@ -444,7 +445,7 @@ function AlignmentRow({ index, alignment, documents, byRef, style, card }: Align
               <tbody className="divide-y divide-line">
                 {alignment.numeric_differences.map((difference, differenceIndex) => (
                   <tr key={differenceIndex}>
-                    <th scope="row" className="py-1.5 pr-4 font-normal text-ink-2">
+                    <th scope="row" className="min-w-44 py-1.5 pr-4 font-normal text-ink-2">
                       {difference.context}
                     </th>
                     {aligned.map((document) => (
