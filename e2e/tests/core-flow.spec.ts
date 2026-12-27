@@ -61,6 +61,11 @@ test('create → upload PDFs → index → search → cited page → compare →
   await page.locator(`button[data-passage="${hit.chunk_id}"]`).click();
   await expect(page.getByRole('textbox', { name: /^Page of \d+$/ })).toHaveValue('2');
   await expect(page.getByRole('img', { name: 'Page 2 of the original document', exact: true })).toBeVisible();
+  // Icon-only links must keep room for their 16px icon instead of squashing it with button padding.
+  for (const name of ['Download original file os-notes-deadlocks.pdf', 'Open full view']) {
+    const icon = await page.getByRole('link', { name, exact: true }).locator('svg').boundingBox();
+    expect(icon?.width, `${name} icon width`).toBeCloseTo(16, 0);
+  }
   await page.getByRole('tab', { name: 'Text', exact: true }).click();
   await expect(page.locator('mark').filter({ hasText: /prevention/i }).last()).toBeVisible();
   const sourcePage = await (await request.get(`/api/documents/${hit.document_id}/pages/2`)).json();
@@ -114,6 +119,17 @@ test('create → upload PDFs → index → search → cited page → compare →
   await page.getByRole('tab', { name: 'Text', exact: true }).click();
   await expect(page.locator('mark').filter({ hasText: /prevention/i })).toBeVisible();
   expect(errors, 'no uncaught browser errors during the real workflow').toEqual([]);
+});
+
+test('workspace list actions fit a phone-width screen', async ({ page, request }) => {
+  const created = await request.post('/api/collections', { headers: csrf, data: { name: 'Phone width checks' } });
+  expect(created.ok()).toBeTruthy();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Workspaces', level: 1 })).toBeVisible();
+  const button = await page.getByRole('button', { name: 'New workspace', exact: true }).boundingBox();
+  expect(button).not.toBeNull();
+  expect(button!.x + button!.width).toBeLessThanOrEqual(390);
 });
 
 test('invalid content is rejected visibly and the app remains usable', async ({ page, request }) => {

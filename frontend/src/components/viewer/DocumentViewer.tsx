@@ -6,7 +6,7 @@ import { documentFileUrl, errorMessage, isApiError } from '@/api/client'
 import { isIndexing, useDocument, useOutline, usePage } from '@/api/queries'
 import type { DocumentOut, OutlineItem, Passage } from '@/api/types'
 import { StatusBadge } from '@/components/ui/Badge'
-import { Button, buttonClass, IconButton } from '@/components/ui/Button'
+import { Button, IconButton, iconButtonClass } from '@/components/ui/Button'
 import { EmptyState, Notice, Skeleton, Spinner } from '@/components/ui/Feedback'
 import { Input, NativeSelect } from '@/components/ui/Form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
@@ -120,7 +120,7 @@ function LoadedViewer({
               href={documentFileUrl(document.id)}
               download={document.filename}
               aria-label={`Download original file ${document.filename}`}
-              className={buttonClass('ghost', 'md', 'size-9 px-0')}
+              className={iconButtonClass()}
             >
               <Download size={16} aria-hidden="true" />
             </a>
@@ -131,7 +131,7 @@ function LoadedViewer({
                 <Link
                   to={viewerPath({ documentId: document.id, page: currentPage, chunkId: citedHere?.chunk_id })}
                   aria-label="Open full view"
-                  className={buttonClass('ghost', 'md', 'size-9 px-0')}
+                  className={iconButtonClass()}
                 >
                   <Maximize2 size={16} aria-hidden="true" />
                 </Link>
