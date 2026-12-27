@@ -253,10 +253,16 @@ jobs:
           --format requirements-txt --output-file "$RUNNER_TEMP/requirements.txt"
       # Audits exactly the pinned, hashed versions that go into the image. Any known
       # vulnerability fails the job (PyPI advisories carry no severity to filter on).
+      #
+      # Ignored, to be removed once a fixed release exists:
+      # - CVE-2026-137940 (Pillow <= 13.0.0, no fixed version as of 2026-12-28): crash in
+      #   ImageMath integer division/modulo. Not reachable: Pillow is only a dependency of
+      #   fastembed, and neither PassagePort nor any locked runtime package uses ImageMath.
       - name: pip-audit (backend)
         run: >-
           uvx pip-audit --requirement "$RUNNER_TEMP/requirements.txt"
           --require-hashes --disable-pip --progress-spinner off
+          --ignore-vuln CVE-2026-137940
       - name: npm audit (frontend)
         if: ${{ !cancelled() }}
         working-directory: frontend
