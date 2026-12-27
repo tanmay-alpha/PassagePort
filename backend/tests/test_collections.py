@@ -59,7 +59,7 @@ def test_duplicate_name_is_a_conflict(client):
     again = client.post("/api/collections", json={"name": "Research"})
     assert again.status_code == 409
     assert again.json() == {
-        "error": {"code": "conflict", "message": "A collection with this name already exists."}
+        "error": {"code": "conflict", "message": "A workspace with this name already exists."}
     }
     assert len(client.get("/api/collections").json()) == 1
 

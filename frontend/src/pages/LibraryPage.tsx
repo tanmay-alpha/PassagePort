@@ -135,7 +135,7 @@ function Library({ collection }: { collection: CollectionOut }) {
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Filter by title or file name"
                 aria-label="Filter documents by title or file name"
-                className="min-w-0 flex-1 sm:w-64 sm:flex-none"
+                className="sm:w-64"
               />
               <Select value={status} onValueChange={setStatus} options={STATUS_OPTIONS} aria-label="Filter by status" className="w-40" />
             </div>
@@ -306,7 +306,7 @@ function UploadRow({ item }: { item: UploadItem }) {
             </p>
           </div>
         ) : null}
-        {item.status === 'done' ? <p className="text-[13px] text-ink-2">Uploaded. Indexing has started.</p> : null}
+        {item.status === 'done' ? <p className="text-[13px] text-ink-2">Uploaded. Its indexing status is shown under Documents.</p> : null}
         {item.status === 'duplicate' ? (
           <p className="text-[13px] text-ink-2">
             Already in this workspace{item.documentTitle ? ` as “${item.documentTitle}”` : ''}. Nothing was stored twice.
@@ -451,7 +451,8 @@ function DocumentIssue({ document }: { document: DocumentOut }) {
     message = 'Indexed with different models than the server uses now, so semantic search skips it until it is re-indexed.'
     action = 'Re-index'
   } else if (state === 'indexed' && document.error) {
-    message = `The last re-index failed and the previous index was kept: ${document.error}`
+    // The server's message already starts with "Last re-index failed:".
+    message = `${document.error} The previous index is still in use.`
     action = 'Retry'
   }
   if (!message) return null

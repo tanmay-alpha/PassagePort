@@ -231,7 +231,7 @@ def rename_document(
 ) -> DocumentOut:
     title = clean_text(body.title, 255)
     if not title:
-        raise ApiError(422, "invalid_request", "title: must contain visible characters")
+        raise ApiError(422, "invalid_request", "The document title must contain visible characters.")
     with engine.begin() as conn:
         repos.rename_document(conn, user.id, document_id, title)
         return document_out(repos.get_document(conn, user.id, document_id), settings)

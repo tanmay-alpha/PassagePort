@@ -10,7 +10,7 @@ describe('account authentication errors', () => {
   it.each([
     { action: 'login', status: 401, message: 'Invalid username or password.', title: 'Sign-in failed.' },
     { action: 'signup', status: 409, message: 'Username already exists.', title: 'The account could not be created.' },
-    { action: 'signup', status: 403, message: 'Invalid signup code.', title: 'The account could not be created.' },
+    { action: 'signup', status: 403, message: 'The sign-up code is not valid.', title: 'The account could not be created.' },
   ])('shows $action API errors ($status) and allows correction', async ({ action, status, message, title }) => {
     const requests: unknown[] = []
     const csrf: Array<string | null> = []
@@ -27,7 +27,7 @@ describe('account authentication errors', () => {
     if (action === 'signup') await user.click(screen.getByRole('tab', { name: 'Create account' }))
     await user.type(screen.getByLabelText('Username'), 'reader')
     await user.type(screen.getByLabelText('Password'), 'a-long-password')
-    if (action === 'signup') await user.type(screen.getByLabelText('Signup code'), 'invite-code')
+    if (action === 'signup') await user.type(screen.getByLabelText('Sign-up code'), 'invite-code')
     const submit = screen.getByRole('button', { name: action === 'signup' ? 'Create account' : 'Sign in' })
     await user.click(submit)
 

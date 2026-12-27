@@ -145,7 +145,7 @@ def get_collection(conn: Connection, owner_id: str, collection_id: str) -> Row:
 
 
 def _name_conflict() -> ApiError:
-    return ApiError(409, "conflict", "A collection with this name already exists.")
+    return ApiError(409, "conflict", "A workspace with this name already exists.")
 
 
 def _name_taken(conn: Connection, owner_id: str, name: str, except_id: str | None = None) -> bool:
@@ -168,8 +168,8 @@ def create_collection(
         raise ApiError(
             409,
             "quota_exceeded",
-            f"You have reached the limit of {max_collections} collections. "
-            "Delete collections you no longer need to create more.",
+            f"You have reached the limit of {max_collections} workspaces. "
+            "Delete workspaces you no longer need to create more.",
         )
     collection_id = new_id()
     now = utcnow()

@@ -72,7 +72,7 @@ describe('one-click sample documents', () => {
     }
     const rows = await screen.findAllByTestId('upload-row')
     expect(rows).toHaveLength(4)
-    await waitFor(() => expect(screen.getAllByText('Uploaded. Indexing has started.')).toHaveLength(4))
+    await waitFor(() => expect(screen.getAllByText('Uploaded. Its indexing status is shown under Documents.')).toHaveLength(4))
 
     // Suggestions appear right away but only unlock once the documents they need are indexed.
     const suggestions = await screen.findByRole('region', { name: 'Try a first query' })

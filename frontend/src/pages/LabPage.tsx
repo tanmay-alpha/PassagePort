@@ -635,7 +635,7 @@ function Evaluation() {
         <EmptyState
           className="rounded-lg border border-line"
           title="No evaluation report on this server"
-          description="No measured results are available, so none are shown. When an evaluation run is committed, its numbers appear here together with the command that produced them."
+          description="No measured results are available, so none are shown."
         />
       ) : (
         <EvaluationReport report={evaluation.data} />
@@ -657,8 +657,12 @@ function EvaluationReport({ report }: { report: EvalReport }) {
         <dd className="text-ink">
           <time dateTime={report.generated_at}>{formatDateTime(report.generated_at)}</time>
         </dd>
-        <dt className="text-ink-3">Commit</dt>
-        <dd className="font-mono text-ink">{report.git_commit ?? 'not recorded'}</dd>
+        {report.git_commit ? (
+          <>
+            <dt className="text-ink-3">Commit</dt>
+            <dd className="font-mono text-ink">{report.git_commit}</dd>
+          </>
+        ) : null}
         <dt className="text-ink-3">Hardware</dt>
         <dd className="text-ink">{report.hardware}</dd>
         <dt className="text-ink-3">Command</dt>
