@@ -76,7 +76,7 @@ mode behind HTTPS; see [deployment instructions](docs/DEPLOYMENT.md).
 ## Development
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Node.js 24 (the version CI uses; the
-frontend declares ≥ 20.19 and the MCP server ≥ 22).
+frontend declares ≥ 22.22 and the MCP server ≥ 22).
 
 ```bash
 # Terminal 1: backend

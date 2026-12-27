@@ -203,7 +203,7 @@ def run(args: Any, header: dict[str, Any]) -> dict[str, Any]:
         )
         size = harness.model_size_bytes(model)
         info["size_mb"] = round(size / 1024**2, 1) if size is not None else None
-    payload = header | {
+    payload: dict[str, Any] = header | {
         "label": "Original upstream a0d8c06",
         "upstream_commit": "a0d8c06",
         "upstream_source_sha256": {
