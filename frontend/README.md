@@ -6,7 +6,7 @@ types in `src/api/types.ts` mirror `backend/passageport/api/schemas.py`.
 
 ## Development
 
-Use Node.js 20.19 or newer and npm:
+Use Node.js 24 (or 22.22 and newer 22.x releases) and npm:
 
 ```bash
 npm ci
