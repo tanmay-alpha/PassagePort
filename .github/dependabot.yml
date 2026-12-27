@@ -1,5 +1,8 @@
 version: 2
 
+# The `ignore` rules below use `update-types`, which only affects version updates: security
+# updates still arrive, and so do all updates below the ignored level.
+
 updates:
   - package-ecosystem: uv
     directory: /backend
@@ -16,6 +19,10 @@ updates:
     groups:
       frontend-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # eslint-plugin-jsx-a11y supports ESLint up to 9. Remove once its peer range includes 10.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /mcp-server
@@ -24,6 +31,11 @@ updates:
     groups:
       mcp-server-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # The types must match the Node major in CI and the Dockerfile (24). Remove, or take the
+      # new major by hand, when those move.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /e2e
@@ -32,6 +44,11 @@ updates:
     groups:
       e2e-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # The types must match the Node major in CI and the Dockerfile (24). Remove, or take the
+      # new major by hand, when those move.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -43,3 +60,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Node majors move together with `node-version` in CI and `@types/node`, and only to LTS
+      # lines. Remove if the Node version is ever defined in one place.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      # Python feature releases (3.12 to 3.13) are semver minors. They move together with
+      # `python-version` in CI. Remove if the Python version is ever defined in one place.
+      - dependency-name: python
+        update-types: ["version-update:semver-minor"]
