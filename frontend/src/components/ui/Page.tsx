@@ -30,7 +30,7 @@ export function PageHeader({ title, eyebrow, description, actions }: PageHeaderP
         <h1 className="font-serif text-[1.7rem] leading-tight font-semibold tracking-[-0.015em] text-ink">{title}</h1>
         {description ? <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-2">{description}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>
   )
 }

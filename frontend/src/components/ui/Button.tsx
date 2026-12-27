@@ -29,6 +29,11 @@ export function buttonClass(variant: ButtonVariant = 'secondary', size: ButtonSi
   return cx(BASE, VARIANTS[variant], SIZES[size], extra)
 }
 
+/** Class string for square icon-only controls, including links. */
+export function iconButtonClass(variant: ButtonVariant = 'ghost', size: ButtonSize = 'md', extra?: string): string {
+  return cx(BASE, VARIANTS[variant], size === 'sm' ? 'size-8' : 'size-9', extra)
+}
+
 export interface ButtonProps extends ComponentProps<'button'> {
   variant?: ButtonVariant
   size?: ButtonSize
@@ -86,7 +91,7 @@ export function IconButton({
       <button
         type={type}
         aria-label={label}
-        className={cx(BASE, VARIANTS[variant], size === 'sm' ? 'size-8' : 'size-9', className)}
+        className={iconButtonClass(variant, size, className)}
         {...rest}
       >
         {icon}
